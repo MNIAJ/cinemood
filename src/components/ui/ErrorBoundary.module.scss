@@ -1,0 +1,37 @@
+@use '../../styles/mixins' as *;
+
+.wrap {
+  min-height: 100vh;
+  @include flex-center;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.message {
+  color: var(--text-secondary);
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.btn {
+  margin-top: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-amber);
+  color: var(--bg-void);
+  font-weight: 600;
+  font-size: 0.9rem;
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
