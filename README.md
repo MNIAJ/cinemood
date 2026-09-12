@@ -3,7 +3,6 @@
 A mood-based movie discovery application built with React and the TMDB API. Instead of browsing by genre alone, CineMood lets users pick how they feel — happy, relaxed, romantic, mind-bending, and more — and translates that into curated movie recommendations, alongside trending and top-rated browsing, full-text search, a personal watchlist, star ratings, and a taste-based recommendation engine.
 
 **Live demo:** https://cinemood-sandy.vercel.app/
-**Repository:** https://github.com/MNIAJ/Cinemood
 
 ---
 
