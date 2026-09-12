@@ -1,0 +1,112 @@
+@use '../../styles/mixins' as *;
+
+.section {
+  padding: 80px 0;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+  margin-bottom: 12px;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.sub {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+@include respond(mobile) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 16px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, var(--mood-glow, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+}
+
+.card:hover::before,
+.card.active::before {
+  opacity: 1;
+}
+
+.card:hover,
+.card.active {
+  border-color: var(--mood-color, var(--accent-amber));
+  box-shadow: 0 0 0 1px var(--mood-color, var(--accent-amber)), 0 8px 32px var(--mood-glow, transparent);
+  background: var(--bg-raised);
+}
+
+.emoji {
+  font-size: 2rem;
+  line-height: 1;
+  position: relative;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  position: relative;
+}
+
+.desc {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.4;
+  position: relative;
+}
+
+.activeDot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mood-color);
+  box-shadow: 0 0 8px var(--mood-color);
+}
+

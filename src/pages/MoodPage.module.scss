@@ -1,0 +1,150 @@
+.page {
+  min-height: 100vh;
+  padding-top: 68px;
+}
+
+.moodHero {
+  position: relative;
+  padding: 72px 6vw 56px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.moodHeroGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 300px;
+  background: radial-gradient(ellipse, var(--mood-glow, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.moodHeroContent {
+  position: relative;
+  z-index: 1;
+}
+
+.moodEmoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.moodTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.moodDesc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 6vw 80px;
+}
+
+/* Context row */
+
+.contextRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.contextLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 4px;
+}
+
+.contextChip {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+
+  &:hover {
+    border-color: rgba(255,255,255,0.15);
+    color: var(--text-primary);
+  }
+}
+
+.chipActive {
+  background: var(--bg-raised);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+/* Mood switcher */
+
+.moodSwitcher {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 32px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.moodChip {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 6px 14px;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+
+  &:hover {
+    color: var(--text-secondary);
+  }
+}
+
+.moodChipActive {
+  color: var(--mc);
+  border-color: var(--mc);
+  background: var(--bg-raised);
+}
+
+/* Results */
+
+.resultCount {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+  gap: 20px 16px;
+}
+
