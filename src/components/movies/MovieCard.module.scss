@@ -1,0 +1,146 @@
+.card {
+  flex-shrink: 0;
+  width: 154px;
+}
+
+.inner {
+  display: block;
+}
+
+.posterWrap {
+  position: relative;
+  width: 154px;
+  height: 231px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-surface);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover .posterWrap {
+  transform: scale(1.04) translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6), var(--shadow-glow-amber);
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.posterVisible {
+  opacity: 1;
+}
+
+.posterPlaceholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-raised) 100%);
+}
+
+.posterFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-surface), var(--bg-raised));
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--text-muted);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7,7,14,0.97) 0%, rgba(7,7,14,0.6) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  display: flex;
+  align-items: flex-end;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+.overlayContent {
+  padding: 12px;
+  width: 100%;
+}
+
+.overview {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: rgba(240, 238, 248, 0.75);
+  margin-bottom: 10px;
+}
+
+.bookmarkBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  background: rgba(232, 197, 71, 0.15);
+  border: 1px solid rgba(232, 197, 71, 0.3);
+  border-radius: 6px;
+  padding: 5px 9px;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+
+  &.saved {
+    background: rgba(232, 197, 71, 0.25);
+    color: var(--accent-amber);
+    border-color: var(--accent-amber);
+  }
+
+  &:hover {
+    background: rgba(232, 197, 71, 0.3);
+  }
+}
+
+.ratingBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(7,7,14,0.85);
+  border: 1px solid rgba(232, 197, 71, 0.35);
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+  backdrop-filter: blur(8px);
+}
+
+.meta {
+  margin-top: 9px;
+  padding: 0 2px;
+}
+
+.title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.year {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  display: block;
+}
+
