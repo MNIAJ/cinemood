@@ -1,0 +1,51 @@
+@use 'variables' as v;
+
+// ── Responsive breakpoints ─────────────────────────────────────
+// Usage: @include respond(tablet) { ... }
+@mixin respond($breakpoint) {
+  @if $breakpoint == desktop {
+    @media (max-width: v.$bp-desktop) { @content; }
+  } @else if $breakpoint == laptop {
+    @media (max-width: v.$bp-laptop) { @content; }
+  } @else if $breakpoint == tablet {
+    @media (max-width: v.$bp-tablet) { @content; }
+  } @else if $breakpoint == mobile {
+    @media (max-width: v.$bp-mobile) { @content; }
+  } @else if $breakpoint == mobile-sm {
+    @media (max-width: v.$bp-mobile-sm) { @content; }
+  } @else if $breakpoint == mobile-xs {
+    @media (max-width: v.$bp-mobile-xs) { @content; }
+  } @else if $breakpoint == mobile-xxs {
+    @media (max-width: v.$bp-mobile-xxs) { @content; }
+  } @else {
+    @media (max-width: $breakpoint) { @content; }
+  }
+}
+
+// ── Shared layout patterns ─────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Consistent, accessible focus ring used across interactive elements
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 2px;
+  }
+}

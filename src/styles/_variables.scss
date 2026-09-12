@@ -1,0 +1,15 @@
+// ─────────────────────────────────────────────────────────────
+// CineMood — Sass variables
+// Structural/build-time values (breakpoints) live here as Sass
+// variables. Themeable design tokens (colors, radii, fonts) stay
+// as CSS custom properties in globals.scss so they can be
+// referenced dynamically from JS (e.g. inline mood colors).
+// ─────────────────────────────────────────────────────────────
+
+$bp-desktop: 1024px;
+$bp-laptop: 900px;
+$bp-tablet: 768px;
+$bp-mobile: 640px;
+$bp-mobile-sm: 600px;
+$bp-mobile-xs: 520px;
+$bp-mobile-xxs: 480px;
