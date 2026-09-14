@@ -168,7 +168,7 @@ export default function MovieDetail() {
                 <p className={styles.rateLabel}>Your Rating</p>
                 <StarRating
                   value={userRating}
-                  onChange={(stars) => rateMovie(movie.id, stars)}
+                  onChange={(stars) => rateMovie(movie, stars)}
                 />
               </div>
             )}

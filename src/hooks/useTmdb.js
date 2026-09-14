@@ -48,9 +48,42 @@ export function usePopular(page = 1) {
   return useFetch(() => api.popular(page), [page]);
 }
 
-export function useDiscover(params) {
-  const key = JSON.stringify(params);
-  return useFetch(() => api.discover(params), [key]);
+// TMDB's /discover/movie always returns 20 results per page. Fetching a
+// single page is why moods/collections/Top Rated felt "limited" — this
+// pulls several pages in parallel and merges them into one deduped pool.
+export function useDiscover(params, { pages = 5 } = {}) {
+  const key = JSON.stringify(params) + `::pages=${pages}`;
+  return useFetch(async () => {
+    const settled = await Promise.allSettled(
+      Array.from({ length: pages }, (_, i) => api.discover({ ...params, page: i + 1 }))
+    );
+
+    const seen = new Set();
+    const results = [];
+    let totalResults = 0;
+    let totalPages = 0;
+
+    settled.forEach(outcome => {
+      if (outcome.status !== 'fulfilled') return;
+      const res = outcome.value;
+      totalResults = res.data.total_results ?? totalResults;
+      totalPages = res.data.total_pages ?? totalPages;
+      (res.data.results || []).forEach(movie => {
+        if (!seen.has(movie.id)) {
+          seen.add(movie.id);
+          results.push(movie);
+        }
+      });
+    });
+
+    // If every page failed, throw the real error (e.g. ApiConfigError for a
+    // missing/invalid key) instead of silently returning an empty list.
+    if (settled.every(o => o.status === 'rejected')) {
+      throw settled[0].reason;
+    }
+
+    return { data: { results, total_results: totalResults, total_pages: totalPages } };
+  }, [key]);
 }
 
 export function useSearch(query) {

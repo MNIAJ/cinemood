@@ -86,15 +86,35 @@ export function AuthProvider({ children }) {
     return watchlist.some(m => m.id === movieId);
   }, [watchlist]);
 
+
   // ── Ratings ────────────────────────────────────────────────────────────────
-  const rateMovie = useCallback((movieId, stars) => {
+  // Takes the full movie object (not just an id) and stores a snapshot of it
+  // alongside the rating. Previously this only stored { stars, ratedAt },
+  // so a rated movie that wasn't also watchlisted had no title/poster/genres
+  // anywhere — invisible on Profile, and invisible to the rec engine, which
+  // needs genre_ids to do anything with a rating.
+  const rateMovie = useCallback((movie, stars) => {
     setRatings(prev => {
-      const updated = { ...prev, [movieId]: { stars, ratedAt: new Date().toISOString() } };
+      const updated = {
+        ...prev,
+        [movie.id]: {
+          id: movie.id,
+          title: movie.title,
+          poster_path: movie.poster_path,
+          vote_average: movie.vote_average,
+          // Movie-details responses use `genres: [{id, name}]`; list/discover
+          // responses use `genre_ids: [id]`. Normalize to genre_ids either way.
+          genre_ids: movie.genre_ids || movie.genres?.map(g => g.id) || [],
+          stars,
+          ratedAt: new Date().toISOString(),
+        },
+      };
       localStorage.setItem('cinemood_ratings', JSON.stringify(updated));
       return updated;
     });
   }, []);
 
+  
   // ── Recently Watched ───────────────────────────────────────────────────────
   /**
    * logView: called by MovieDetail when a user opens a movie.
